@@ -1,0 +1,358 @@
+/* Reset básico: quitar margen y padding por defecto y usar box-sizing para que padding/border no aumenten el ancho */
+* {
+    margin: 0;
+    /* Elimina margen por defecto */
+    padding: 0;
+    /* Elimina padding por defecto */
+    box-sizing: border-box;
+    /* Incluye padding y borde dentro del ancho y alto */
+}
+
+.QR_whatsapp{
+    width: 12rem;
+    height: 15rem;
+}
+
+/* Estilo general del cuerpo del documento */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Fuente moderna y legible */
+    background-color: #fff6f0;
+    /* Color de fondo suave crema */
+    color: #333;
+    /* Color de texto gris oscuro */
+    min-height: 100vh;
+    /* Altura mínima para ocupar toda la pantalla */
+    display: flex;
+    /* Usamos flexbox para controlar layout */
+    flex-direction: column;
+    /* Organiza hijos en columna (header, main, footer) */
+}
+
+/* Barra de navegación fija en la parte superior */
+.navbar {
+    position: fixed;
+    /* Fija la barra en la parte superior aunque se haga scroll */
+    top: 0;
+    /* Se posiciona en la parte superior */
+    width: 100%;
+    /* Ocupa todo el ancho de la ventana */
+    background-color: #f0f0f5;
+    /* Fondo gris claro */
+    border-bottom: 1px solid #ddd;
+    /* Línea sutil para separar del contenido */
+    padding: 12px 0;
+    /* Espaciado vertical */
+    z-index: 1000;
+    /* Asegura que quede encima de otros elementos */
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+    /* Sombra ligera para profundidad */
+}
+
+/* Contenedor interno de la navbar para centrar contenido */
+.navbar nav {
+    width: 90%;
+    /* Usa el 90% del ancho para evitar que quede pegado */
+    max-width: 1200px;
+    /* Máximo ancho para pantallas grandes */
+    margin: 0 auto;
+    /* Centra horizontalmente */
+    display: flex;
+    /* Usa flex para alinear los links en fila */
+    justify-content: flex-start;
+    /* Alinea a la izquierda */
+    gap: 25px;
+    /* Espacio entre cada link */
+}
+
+/* Estilo para los enlaces de navegación */
+.navbar nav a {
+    text-decoration: none;
+    /* Quita subrayado */
+    color: #333;
+    /* Color gris oscuro */
+    font-weight: 600;
+    /* Texto un poco más grueso */
+    font-size: 15px;
+    /* Tamaño legible */
+    transition: color 0.3s;
+    /* Transición suave al cambiar color */
+    padding: 5px 8px;
+    /* Espacio interno para clic fácil */
+    border-radius: 4px;
+    /* Bordes ligeramente redondeados */
+}
+
+/* Efecto hover y foco para accesibilidad */
+.navbar nav a:hover,
+.navbar nav a:focus {
+    background-color: #007bff;
+    /* Fondo azul vibrante */
+    color: white;
+    /* Texto blanco para contraste */
+    outline: none;
+    /* Quita el borde azul nativo */
+}
+
+/* Separa el contenido principal y footer de la navbar para que no quede debajo */
+main, footer {
+    margin-top: 70px;
+    /* Deja espacio suficiente por la barra fija de 60px */
+}
+
+/* Estilo para el footer */
+.footer {
+    text-align: center;
+    /* Texto centrado */
+    padding: 15px 0;
+    /* Espacio arriba y abajo */
+    background-color: #f0f0f5;
+    /* Mismo fondo que la navbar para coherencia */
+    margin-top: auto;
+    /* Empuja el footer al final de la página */
+    font-size: 14px;
+    /* Texto un poco más pequeño */
+    color: #555;
+    /* Color gris medio */
+}
+
+/* Estilos para títulos */
+h1 {
+    font-size: 50px;
+    /* Tamaño grande */
+    font-weight: 43rem;
+    /* Muy negrita */
+    margin-bottom: 80px;
+    /* Separación debajo */
+    color: #222;
+    /* Gris muy oscuro */
+    text-align: center;
+    /* Centra el título */
+}
+
+/* Estilos para formularios */
+form {
+    max-width: 500px;
+    /* Ancho máximo para que no sea muy ancho */
+    margin: 0 auto 80px;
+    /* Centra el formulario y da espacio debajo */
+    padding: 25px 20px;
+    /* Espacio interno para que no quede pegado */
+    background-color: #fff;
+    /* Fondo blanco para destacar */
+    border-radius: 12px;
+    /* Bordes redondeados */
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+    /* Sombra para profundidad */
+}
+
+/* Estilo para etiquetas */
+label {
+    display: block;
+    /* Cada etiqueta en línea nueva */
+    margin-bottom: 8px;
+    /* Separación debajo */
+    font-weight: 600;
+    /* Negrita para que resalten */
+    color: #444;
+    /* Gris oscuro */
+    font-size: 15px;
+    /* Tamaño legible */
+}
+
+/* Inputs y textarea estilo general */
+input[type="text"],
+input[type="number"],
+textarea {
+    width: 100%;
+    /* Ocupan todo el ancho del formulario */
+    padding: 10px 12px;
+    /* Espacio interno */
+    margin-bottom: 20px;
+    /* Separación entre campos */
+    border: 1.5px solid #ccc;
+    /* Borde gris claro */
+    border-radius: 8px;
+    /* Bordes redondeados */
+    font-size: 15px;
+    /* Texto legible */
+    transition: border-color 0.3s;
+    /* Animación suave al enfocar */
+    font-family: inherit;
+    /* Usa la misma fuente que el body */
+}
+
+/* Efecto al enfocar input o textarea */
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+    border-color: #007bff;
+    /* Borde azul vibrante */
+    outline: none;
+    /* Quita borde por defecto */
+    box-shadow: 0 0 8px rgb(0 123 255 / 0.3);
+    /* Resplandor azul */
+}
+
+/* textarea con ajuste vertical */
+textarea {
+    resize: vertical;
+    /* Solo se puede cambiar la altura */
+    min-height: 100px;
+    /* Altura mínima */
+    font-family: monospace;
+    /* Fuente monospace para detalle */
+}
+
+/* Botones estilo general */
+button[type="submit"],
+.btn-group button,
+.carousel-controls button {
+    background-color: #007bff;
+    /* Fondo azul */
+    color: white;
+    /* Texto blanco */
+    border: none;
+    /* Sin borde */
+    padding: 12px 28px;
+    /* Tamaño cómodo */
+    border-radius: 8px;
+    /* Bordes redondeados */
+    font-weight: 600;
+    /* Negrita */
+    font-size: 15px;
+    /* Tamaño legible */
+    cursor: pointer;
+    /* Cursor puntero para indicar clic */
+    transition: background-color 0.3s;
+    /* Animación suave */
+    user-select: none;
+    /* No permite seleccionar texto del botón */
+}
+
+/* Efecto hover para botones */
+button[type="submit"]:hover,
+.btn-group button:hover,
+.carousel-controls button:hover {
+    background-color: #0056b3;
+    /* Azul más oscuro */
+}
+
+/* Página de bienvenida */
+.welcome-main {
+    max-width: 500px;
+    /* Ancho limitado */
+    margin: 40px auto 80px;
+    /* Centrado y espaciado */
+    text-align: center;
+    /* Texto centrado */
+    padding: 0 20px;
+    /* Espacio lateral */
+}
+
+/* Contenedor para iconos/imágenes */
+.icon-container img {
+    width: 120px;
+    /* Ancho fijo para icono */
+    height: auto;
+    /* Mantiene proporción */
+    margin-bottom: 25px;
+    /* Espacio debajo */
+}
+
+/* Párrafo de bienvenida */
+.welcome-main p {
+    font-size: 17px;
+    /* Tamaño legible */
+    margin-bottom: 30px;
+    /* Espacio debajo */
+    color: #555;
+    /* Gris medio */
+}
+
+/* Botones de bienvenida alineados */
+.btn-group {
+    display: flex;
+    /* Flex para alineación */
+    justify-content: center;
+    /* Centrado horizontal */
+    gap: 20px;
+    /* Espacio entre botones */
+    flex-wrap: wrap;
+    /* Que se envuelvan en móviles */
+}
+
+/* Carrusel principal */
+.carousel-main {
+    max-width: 500px;
+    /* Ancho máximo */
+    margin: 30px auto 80px;
+    /* Centrado y espaciamiento */
+    text-align: center;
+    /* Centrado */
+    padding: 0 20px;
+    /* Espacio lateral */
+}
+
+/* Contenedor de la imagen del carrusel */
+.carousel-container {
+    position: relative;
+    /* Para posicionar controles si se agregan */
+}
+
+/* Imagen del carrusel */
+#carousel-image {
+    width: 100%;
+    /* Ancho completo del contenedor */
+    max-width: 400px;
+    /* Ancho máximo */
+    height: 280px;
+    /* Altura fija */
+    border-radius: 12px;
+    /* Bordes redondeados */
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+    /* Sombra suave */
+    object-fit: cover;
+    /* La imagen cubre todo el espacio */
+    transition: opacity 0.4s ease-in-out;
+    /* Transición suave para cambio */
+}
+
+/* Controles del carrusel (botones) */
+.carousel-controls {
+    margin-top: 15px;
+    /* Separación arriba */
+    display: flex;
+    /* Flex para alinear botones */
+    justify-content: center;
+    /* Centrado */
+    gap: 20px;
+    /* Espacio entre botones */
+}
+
+/* Responsive para pantallas pequeñas */
+@media (max-width: 600px) {
+
+    /* Navbar centrada */
+    .navbar nav {
+        justify-content: center;
+    }
+
+    /* Botones con ancho fijo en móvil */
+    .btn-group button {
+        width: 120px;
+    }
+
+    /* Imagen del carrusel se ajusta al ancho de pantalla */
+    #carousel-image {
+        max-width: 90vw;
+        /* 90% del ancho de pantalla */
+        height: 220px;
+        /* Altura menor */
+    }
+
+    /* Formularios ocupan casi toda la pantalla en móvil */
+    form {
+        width: 90vw;
+    }
+}
